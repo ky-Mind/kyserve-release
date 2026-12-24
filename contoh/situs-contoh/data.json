@@ -1,0 +1,6 @@
+{
+  "produk": [
+    { "nama": "Kopi Bubuk", "harga": 25000 },
+    { "nama": "Teh Daun", "harga": 18000 }
+  ]
+}

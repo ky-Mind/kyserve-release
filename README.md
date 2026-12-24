@@ -40,7 +40,7 @@ Satu aplikasi untuk menjalankan **beberapa server di HP**. Tiap server ("app") p
 
 Saat ada versi baru, kyServe menampilkan pemberitahuan, lalu mengunduh dan memasangnya sendiri.
 Pertama kali, Android meminta izin **Instal aplikasi tidak dikenal** untuk kyServe.
-Selama repo ini private, tekan **Cek pembaruan** dan isi *fine-grained token* dengan akses **Contents: Read-only**.
+Tombol **Cek pembaruan** di layar utama bisa ditekan kapan saja; tidak perlu akun atau token.
 
 ## 📝 Buat JSON Anda sendiri
 
@@ -90,7 +90,12 @@ Aplikasi tidak membuat tunnel atau DNS. Untuk tiap app siapkan:
 
 ## 📄 Lisensi
 
-kyServe dilisensikan di bawah **GNU General Public License v3.0**, lihat [LICENSE](LICENSE).
+Hak cipta © 2026 ky-Mind. kyServe adalah perangkat lunak bebas di bawah **GNU General Public License v3.0**,
+lihat [LICENSE](LICENSE). Anda boleh memakai, mengubah, dan menyebarkannya; kalau menyebarkan versi ubahan,
+lisensinya tetap GPL-3.0 dan kode sumbernya ikut disertakan.
+
+**Kode sumber:** tiap [rilis](https://github.com/ky-Mind/kyserve-release/releases) menyertakan `kyServe-x.y-source.zip`
+untuk versi APK yang sama.
 Komponen pihak ketiga dan lisensinya ada di [PIHAK-KETIGA.md](PIHAK-KETIGA.md).
 
 Aplikasi diberikan apa adanya tanpa jaminan. Pengguna bertanggung jawab atas server dan konten yang dijalankan,

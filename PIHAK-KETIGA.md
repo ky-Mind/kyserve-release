@@ -13,3 +13,10 @@ cloudflared dibangun ulang untuk Android dengan satu tambahan kecil (resolver DN
 
 Hak cipta masing-masing komponen tetap milik pembuatnya. Merek YouTube, Instagram, Facebook, Threads,
 TikTok, X, dan Cloudflare milik pemiliknya; kyServe tidak berafiliasi dengan mereka.
+
+## Kode sumber
+
+- Kode kyServe per versi: berkas `kyServe-x.y-source.zip` di halaman rilis. Tambahan untuk cloudflared ada di
+  `android/cloudflared-patch/` di dalam arsip itu.
+- Kode komponen lain: di tautan "Sumber" pada tabel di atas. Biner Python dan FFmpeg berasal dari paket
+  youtubedl-android 0.18.1.

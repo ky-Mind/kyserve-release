@@ -1,0 +1,15 @@
+# Komponen pihak ketiga di dalam APK
+
+| Komponen | Kegunaan | Lisensi | Sumber |
+|---|---|---|---|
+| youtubedl-android 0.18.1 | menjalankan yt-dlp dan ffmpeg di Android | GPL-3.0 | https://github.com/yausername/youtubedl-android |
+| yt-dlp | mengambil media | Unlicense | https://github.com/yt-dlp/yt-dlp |
+| FFmpeg | menggabung dan mengubah media | LGPL/GPL (tergantung build) | https://ffmpeg.org |
+| Python | menjalankan yt-dlp | PSF License | https://www.python.org |
+| cloudflared | tunnel Cloudflare | Apache-2.0 | https://github.com/cloudflare/cloudflared |
+| NanoHTTPD 2.3.1 | server HTTP | BSD-3-Clause | https://github.com/NanoHttpd/nanohttpd |
+
+cloudflared dibangun ulang untuk Android dengan satu tambahan kecil (resolver DNS memakai DNS milik HP).
+
+Hak cipta masing-masing komponen tetap milik pembuatnya. Merek YouTube, Instagram, Facebook, Threads,
+TikTok, X, dan Cloudflare milik pemiliknya; kyServe tidak berafiliasi dengan mereka.

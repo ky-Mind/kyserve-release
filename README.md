@@ -81,3 +81,11 @@ Aplikasi tidak membuat tunnel atau DNS. Untuk tiap app siapkan:
 - 🧩 Server dengan login, database, atau menerima kiriman data **belum didukung**.
 - 🌐 Server `statis` hanya melayani permintaan GET/HEAD dan tidak mengirim header CORS. Aplikasi Android bisa mengambil datanya; halaman web dari domain lain tidak.
 - 🔋 HP mati = server mati. Sebagian merek HP agresif mematikan aplikasi di latar belakang.
+
+## 📄 Lisensi
+
+kyServe dilisensikan di bawah **GNU General Public License v3.0**, lihat [LICENSE](LICENSE).
+Komponen pihak ketiga dan lisensinya ada di [PIHAK-KETIGA.md](PIHAK-KETIGA.md).
+
+Aplikasi diberikan apa adanya tanpa jaminan. Pengguna bertanggung jawab atas server dan konten yang dijalankan,
+termasuk mematuhi hak cipta dan ketentuan platform.

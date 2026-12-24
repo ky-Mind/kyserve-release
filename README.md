@@ -1,7 +1,7 @@
 <p align="center"><img src="gambar/sampul.png" alt="kyServe" width="100%"></p>
 
 <p align="center">
-<img alt="versi" src="https://img.shields.io/badge/versi-1.2-e8604c?style=for-the-badge">
+<img alt="versi" src="https://img.shields.io/badge/versi-1.3-e8604c?style=for-the-badge">
 <img alt="android" src="https://img.shields.io/badge/Android-8%2B-3fbf6f?style=for-the-badge&logo=android&logoColor=white">
 <img alt="arsitektur" src="https://img.shields.io/badge/arm64-only-141412?style=for-the-badge">
 </p>
@@ -35,6 +35,12 @@ Satu aplikasi untuk menjalankan **beberapa server di HP**. Tiap server ("app") p
 2. Buka kyServe, tekan **+ Tambah App**.
 3. Isi JSON, impor kunci tunnel, pilih ZIP (khusus `statis`), lalu **Pasang** dan **Mulai**.
 4. Matikan penghemat baterai untuk kyServe.
+
+### 🔄 Pembaruan dari dalam aplikasi (mulai 1.3)
+
+Saat ada versi baru, kyServe menampilkan pemberitahuan, lalu mengunduh dan memasangnya sendiri.
+Pertama kali, Android meminta izin **Instal aplikasi tidak dikenal** untuk kyServe.
+Selama repo ini private, tekan **Cek pembaruan** dan isi *fine-grained token* dengan akses **Contents: Read-only**.
 
 ## 📝 Buat JSON Anda sendiri
 

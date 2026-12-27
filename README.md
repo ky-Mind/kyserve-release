@@ -29,6 +29,22 @@ Satu aplikasi untuk menjalankan **beberapa server di HP**. Tiap server ("app") p
 
 <p align="center"><img src="gambar/cara-kerja.png" alt="Alur dari aplikasi Anda ke kyServe" width="100%"></p>
 
+## 🎒 Yang Anda butuhkan
+
+kyServe **tidak bisa dipakai tanpa tunnel**. Server di dalamnya hanya menerima koneksi dari HP itu sendiri; perangkat lain,
+termasuk yang satu WiFi, mengaksesnya lewat Cloudflare Tunnel. Semuanya memakai akun dan domain **milik Anda sendiri**.
+
+| | Kebutuhan | Keterangan |
+|---|---|---|
+| 📱 | HP Android 8 ke atas, prosesor arm64 | sebaiknya terus dicas dan tersambung internet |
+| ☁️ | Akun Cloudflare | ada paket gratis |
+| 🌐 | Domain sendiri | DNS-nya dikelola Cloudflare; domain biasanya berbayar |
+| 🔑 | Satu tunnel per server | beserta file kunci `credentials.json` |
+| 📝 | Konfigurasi JSON | nama, jenis, domain, port |
+| 🗜️ | ZIP isi situs | hanya untuk jenis `statis` |
+
+Jenis `pengunduh` tidak butuh ZIP, tetapi hanya menyediakan **API**. Halaman webnya dibuat terpisah.
+
 ## 🚀 Pasang
 
 1. Unduh `kyServe-x.y.apk` dari halaman **Releases**, buka di HP, izinkan "instal aplikasi tidak dikenal".
@@ -77,13 +93,26 @@ Buat rilis GitHub berisi **satu** file `.json` dan, untuk `statis`, **satu** fil
 
 ## ☁️ Yang disiapkan di Cloudflare
 
-Aplikasi tidak membuat tunnel atau DNS. Untuk tiap app siapkan:
-1. satu **Cloudflare Tunnel** beserta file kredensialnya (`credentials.json`),
-2. record DNS domain yang mengarah ke tunnel itu.
+Aplikasi tidak membuat tunnel atau DNS. Siapkan sekali untuk tiap server, dari komputer yang sudah terpasang
+[`cloudflared`](https://github.com/cloudflare/cloudflared/releases):
+
+```bash
+cloudflared tunnel login
+cloudflared tunnel create tokoku
+cloudflared tunnel route dns tokoku data.contoh.id
+```
+
+1. `login` membuka browser untuk memilih domain Anda.
+2. `create` membuat tunnel dan menampilkan lokasi file kuncinya, berupa file `.json` bernama ID tunnel.
+   Itulah kunci yang diimpor ke kyServe.
+3. `route dns` mengarahkan domain ke tunnel itu. Pakai domain yang sama dengan `domain` di JSON.
+
+Token tunnel dari dashboard Cloudflare **tidak bisa dipakai**; kyServe membutuhkan file kunci `.json`.
 
 ## ⚠️ Perlu diketahui
 
 - 🔐 Kunci tunnel adalah **rahasia**: jangan taruh di rilis, chat, atau tangkapan layar. Pindahkan lewat kabel USB.
+- 📶 Belum ada mode WiFi lokal: tanpa kunci tunnel, server tidak bisa dipasang atau dinyalakan.
 - 🧩 Server dengan login, database, atau menerima kiriman data **belum didukung**.
 - 🌐 Server `statis` hanya melayani permintaan GET/HEAD dan tidak mengirim header CORS. Aplikasi Android bisa mengambil datanya; halaman web dari domain lain tidak.
 - 🔋 HP mati = server mati. Sebagian merek HP agresif mematikan aplikasi di latar belakang.

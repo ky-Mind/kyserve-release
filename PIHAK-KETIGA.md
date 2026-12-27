@@ -5,7 +5,8 @@
 | youtubedl-android 0.18.1 | menjalankan yt-dlp dan ffmpeg di Android | GPL-3.0 | https://github.com/yausername/youtubedl-android |
 | yt-dlp | mengambil media | Unlicense | https://github.com/yt-dlp/yt-dlp |
 | FFmpeg | menggabung dan mengubah media | LGPL/GPL (tergantung build) | https://ffmpeg.org |
-| Python | menjalankan yt-dlp | PSF License | https://www.python.org |
+| Python | menjalankan yt-dlp dan project Python | PSF License | https://www.python.org |
+| pip 25.0.1 (mulai 1.4) | memasang pustaka project Python | MIT | https://github.com/pypa/pip |
 | cloudflared | tunnel Cloudflare | Apache-2.0 | https://github.com/cloudflare/cloudflared |
 | NanoHTTPD 2.3.1 | server HTTP | BSD-3-Clause | https://github.com/NanoHttpd/nanohttpd |
 

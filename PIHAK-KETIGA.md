@@ -9,7 +9,10 @@
 | cloudflared | tunnel Cloudflare | Apache-2.0 | https://github.com/cloudflare/cloudflared |
 | NanoHTTPD 2.3.1 | server HTTP | BSD-3-Clause | https://github.com/NanoHttpd/nanohttpd |
 
-cloudflared dibangun ulang untuk Android dengan satu tambahan kecil (resolver DNS memakai DNS milik HP).
+Versi desktop tidak menyertakan komponen di atas. Isinya hanya kode kyServe dan pustaka standar Go
+(BSD-3-Clause, https://go.dev). `cloudflared` dan Python dipasang sendiri oleh pengguna.
+
+cloudflared di APK dibangun ulang untuk Android dengan satu tambahan kecil (resolver DNS memakai DNS milik HP).
 
 Hak cipta masing-masing komponen tetap milik pembuatnya. Merek YouTube, Instagram, Facebook, Threads,
 TikTok, X, dan Cloudflare milik pemiliknya; kyServe tidak berafiliasi dengan mereka.

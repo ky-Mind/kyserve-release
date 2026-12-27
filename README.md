@@ -6,7 +6,7 @@
 <img alt="arsitektur" src="https://img.shields.io/badge/arm64-only-141412?style=for-the-badge">
 </p>
 
-<p align="center"><b><a href="https://github.com/ky-Mind/kyserve-release/releases/latest">⬇️ Unduh APK terbaru</a></b></p>
+<p align="center"><b><a href="https://github.com/ky-Mind/kyserve-release/releases/latest">⬇️ Unduh APK terbaru</a> · <a href="https://github.com/ky-Mind/kyserve-release/releases/tag/desktop-v1.0">💻 Versi desktop (uji coba)</a></b></p>
 
 ---
 
@@ -17,9 +17,40 @@ Satu aplikasi untuk menjalankan **beberapa server di HP**. Tiap server ("app") p
 | | |
 |---|---|
 | 📦 **Tambah app lewat JSON** | dari file, tempel langsung, atau link rilis GitHub |
-| 🗂️ **Dua jenis server** | `statis` (menyajikan file Anda) dan `pengunduh` (unduh video) |
+| 🗂️ **Jenis server** | `statis` (menyajikan file Anda), `pengunduh` (unduh video, Android), `python` (menjalankan project Anda, desktop) |
 | 🔁 **Nyala otomatis** | menyala lagi saat HP dihidupkan |
 | 🖼️ **Ikon otomatis** | diambil dari ikon situs, bisa diganti |
+
+### Android atau desktop?
+
+| | 📱 Android 1.3 | 💻 Desktop 1.0 (uji coba) |
+|---|---|---|
+| `statis` | ✅ | ✅ |
+| `pengunduh` | ✅ | ❌ |
+| `python` | menyusul di 1.4 | ✅ |
+| Nyala otomatis saat perangkat hidup | ✅ | ❌, jalankan kyServe sendiri |
+
+## ✅ Bisa dan tidak bisa
+
+**Bisa**
+- Profil usaha, portofolio, katalog, blog, undangan, dokumentasi, dan game web sederhana.
+- Data JSON untuk aplikasi Android, gambar, dan file unduhan (isi ZIP maksimal 300 MB).
+- Aplikasi web yang bekerja di browser pengunjung, seperti kalkulator atau kuis.
+- Dengan jenis `python`: API, bot, formulir, login, atau database SQLite yang Anda tulis sendiri.
+
+**Tidak bisa**
+- Docker, PHP, WordPress, atau Node.js.
+- Menggantikan VPS sepenuhnya: tidak ada akses root, dan server mati kalau perangkatnya mati.
+
+### 🤖 Untuk project AI
+
+| Jenis project | Cocok? |
+|---|---|
+| Memanggil AI cloud (Claude, OpenAI, Gemini) | ✅ ringan, pakai jenis `python` |
+| Model teks kecil di perangkat sendiri | ⚠️ lambat, butuh RAM besar, hanya untuk sedikit pengguna |
+| Membuat gambar atau video, melatih model | ❌ di HP; butuh komputer dengan GPU |
+
+Model AI hanyalah file angka. Untuk menjalankannya perlu program tersendiri dan RAM yang cukup untuk memuat hampir seluruh model.
 
 ## 📱 Tampilan (ilustrasi rancangan)
 
@@ -52,6 +83,15 @@ Jenis `pengunduh` tidak butuh ZIP, tetapi hanya menyediakan **API**. Halaman web
 3. Isi JSON, impor kunci tunnel, pilih ZIP (khusus `statis`), lalu **Pasang** dan **Mulai**.
 4. Matikan penghemat baterai untuk kyServe.
 
+### 💻 Pasang di komputer
+
+1. Pasang [`cloudflared`](https://github.com/cloudflare/cloudflared/releases). Untuk jenis `python`, pasang juga Python 3.9 ke atas.
+2. Unduh paket sesuai komputer Anda dari [rilis desktop](https://github.com/ky-Mind/kyserve-release/releases/tag/desktop-v1.0), lalu bongkar.
+3. Jalankan `kyserve`. Pengaturannya terbuka di browser, hanya bisa diakses dari komputer itu.
+4. Biarkan jendelanya terbuka selama server dipakai.
+
+Versi desktop baru diuji di Linux. Paket Windows dan macOS **belum diuji** dan belum ditandatangani, jadi sistem bisa menampilkan peringatan.
+
 ### 🔄 Pembaruan dari dalam aplikasi (mulai 1.3)
 
 Saat ada versi baru, kyServe menampilkan pemberitahuan, lalu mengunduh dan memasangnya sendiri.
@@ -72,12 +112,12 @@ Tombol **Cek pembaruan** di layar utama bisa ditekan kapan saja; tidak perlu aku
 | Kunci | Aturan |
 |---|---|
 | `nama` | 1 sampai 40 huruf |
-| `jenis` | `statis` atau `pengunduh` |
+| `jenis` | `statis`, `python` (desktop), atau `pengunduh` (Android) |
 | `domain` | tanpa `https://` dan tanpa `/`, harus diarahkan ke tunnel app ini |
 | `port` | 1024 sampai 65535, tidak boleh sama antar app |
 
 Contoh siap salin ada di folder [`contoh/`](contoh):
-[data-tokoku.json](contoh/data-tokoku.json) · [portofolio.json](contoh/portofolio.json) · [pengunduh.json](contoh/pengunduh.json) · [contoh-situs.zip](contoh/contoh-situs.zip)
+[data-tokoku.json](contoh/data-tokoku.json) · [portofolio.json](contoh/portofolio.json) · [pengunduh.json](contoh/pengunduh.json) · [contoh-situs.zip](contoh/contoh-situs.zip) · [python.json](contoh/python.json) · [contoh-python.zip](contoh/contoh-python.zip)
 
 ### Isi ZIP untuk jenis `statis`
 
@@ -87,7 +127,24 @@ data.json       <- bisa diambil lewat https://domain-anda/data.json
 gambar/...
 ```
 
-### Tambah lewat link rilis
+### Isi ZIP untuk jenis `python`
+
+```
+main.py             <- wajib, dijalankan oleh kyServe
+requirements.txt    <- opsional, pustaka dipasang otomatis
+```
+
+| Variabel | Isi |
+|---|---|
+| `HOST`, `PORT` | alamat yang harus dipakai server Anda |
+| `DATA_DIR` | folder untuk menyimpan data; tidak hilang saat ZIP diganti |
+| kunci Anda sendiri | diisi lewat menu **Kunci rahasia**, misalnya `OPENAI_API_KEY` |
+
+- 🔑 Jangan menaruh kunci API atau `.env` di dalam ZIP. Pada jenis `statis`, semua isi ZIP bisa diunduh pengunjung.
+- 🛑 Project berjalan dengan akses akun Anda dan bisa membaca data kyServe, termasuk kunci tunnel. Pasang hanya kode yang Anda percaya.
+- 🔁 Kalau project berhenti, kyServe menyalakannya lagi setelah 5 detik.
+
+### Tambah lewat link rilis (Android)
 
 Buat rilis GitHub berisi **satu** file `.json` dan, untuk `statis`, **satu** file `.zip`. Tempel link halaman rilisnya di tab **Link rilis**. Repo private butuh *fine-grained token* dengan akses **Contents: Read-only**.
 
@@ -109,11 +166,21 @@ cloudflared tunnel route dns tokoku data.contoh.id
 
 Token tunnel dari dashboard Cloudflare **tidak bisa dipakai**; kyServe membutuhkan file kunci `.json`.
 
+## 🔀 Laptop dan HP saling menggantikan
+
+Satu tunnel boleh dijalankan di beberapa perangkat. Pasang app dengan domain, kunci tunnel, dan isi yang sama di keduanya.
+Kalau salah satu mati, Cloudflare memakai yang lain. DNS tidak perlu diubah.
+
+- **Bukan cadangan murni:** selama keduanya menyala, pengunjung bisa masuk ke yang mana saja.
+- **Isi tidak disalin otomatis:** perbarui keduanya setiap ada perubahan. Untuk server yang menyimpan data, isinya akan berbeda.
+- **Satu tunnel untuk satu app:** kyServe mengarahkan semua domain di tunnel itu ke satu server.
+- **Yang terdeteksi hanya tunnel yang putus:** kalau programnya macet tetapi tunnelnya tersambung, sebagian pengunjung tetap mendapat error.
+
 ## ⚠️ Perlu diketahui
 
 - 🔐 Kunci tunnel adalah **rahasia**: jangan taruh di rilis, chat, atau tangkapan layar. Pindahkan lewat kabel USB.
 - 📶 Belum ada mode WiFi lokal: tanpa kunci tunnel, server tidak bisa dipasang atau dinyalakan.
-- 🧩 Server dengan login, database, atau menerima kiriman data **belum didukung**.
+- 🧩 Login, database, dan kiriman data hanya bisa lewat jenis `python`, dengan kode Anda sendiri.
 - 🌐 Server `statis` hanya melayani permintaan GET/HEAD dan tidak mengirim header CORS. Aplikasi Android bisa mengambil datanya; halaman web dari domain lain tidak.
 - 🔋 HP mati = server mati. Sebagian merek HP agresif mematikan aplikasi di latar belakang.
 
@@ -124,7 +191,7 @@ lihat [LICENSE](LICENSE). Anda boleh memakai, mengubah, dan menyebarkannya; kala
 lisensinya tetap GPL-3.0 dan kode sumbernya ikut disertakan.
 
 **Kode sumber:** tiap [rilis](https://github.com/ky-Mind/kyserve-release/releases) menyertakan `kyServe-x.y-source.zip`
-untuk versi APK yang sama.
+untuk versi APK yang sama, dan rilis desktop menyertakan `kyServe-desktop-x.y-source.zip`.
 Komponen pihak ketiga dan lisensinya ada di [PIHAK-KETIGA.md](PIHAK-KETIGA.md).
 
 Aplikasi diberikan apa adanya tanpa jaminan. Pengguna bertanggung jawab atas server dan konten yang dijalankan,
